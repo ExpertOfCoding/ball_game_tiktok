@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Top Savaşları</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div id="setup-screen" class="screen">
+        <div class="glass-card setup-container">
+            <h1>Ayarlar</h1>
+            <div class="setup-grid">
+                <div class="setup-section">
+                    <h3>Küçük Top</h3>
+                    <input type="text" id="small-ball-name" placeholder="İsim" value="Hızlı">
+                    <div class="row-group">
+                        <div class="color-picker-group">
+                            <label>Renk</label>
+                            <input type="color" id="small-ball-color" value="#f43f5e">
+                        </div>
+                        <div class="size-group">
+                            <label>Boyut: <span id="small-size-val">25</span></label>
+                            <input type="range" id="small-ball-size" min="10" max="50" value="25">
+                        </div>
+                    </div>
+                    <div class="choice-group">
+                        <label>Görünüm</label>
+                        <select id="small-ball-type" onchange="toggleSmallBallInput()">
+                            <option value="text">Yazı</option>
+                            <option value="icon">Icon</option>
+                            <option value="image">Resim</option>
+                        </select>
+                        <input type="text" id="small-ball-content" placeholder="İçerik (Yazı/Icon)" value="⚔️">
+                        <input type="file" id="small-ball-file" accept="image/*" class="hidden">
+                    </div>
+                    <label>Hız: <span id="small-speed-val">10</span></label>
+                    <input type="range" id="small-ball-speed" min="1" max="30" value="10">
+                </div>
+
+                <div class="setup-section">
+                    <h3>Büyük Top</h3>
+                    <input type="text" id="large-ball-name" placeholder="İsim" value="Dev">
+                    <div class="row-group">
+                        <div class="color-picker-group">
+                            <label>Renk</label>
+                            <input type="color" id="large-ball-color" value="#6366f1">
+                        </div>
+                        <div class="size-group">
+                            <label>Boyut: <span id="large-size-val">70</span></label>
+                            <input type="range" id="large-ball-size" min="30" max="150" value="70">
+                        </div>
+                    </div>
+                    <div class="choice-group" style="margin-top: 10px;">
+                        <label>Görünüm</label>
+                        <select id="large-ball-type" onchange="toggleLargeBallInput()">
+                            <option value="color">Renk</option>
+                            <option value="image">Resim</option>
+                        </select>
+                        <input type="file" id="large-ball-file" accept="image/*" class="hidden">
+                    </div>
+                    <label>Can (HP)</label>
+                    <div class="hp-input-group">
+                        <input type="text" id="large-ball-hp" placeholder="Can" value="1000">
+                        <select id="hp-multiplier">
+                            <option value="1">1</option>
+                            <option value="1000">K (Bin)</option>
+                            <option value="1000000">M (Milyon)</option>
+                            <option value="1000000000">B (Milyar)</option>
+                            <option value="1000000000000">T (Trilyon)</option>
+                            <option value="googol">Googol</option>
+                        </select>
+                    </div>
+                    <label>Hız: <span id="large-speed-val">3</span></label>
+                    <input type="range" id="large-ball-speed" min="0.5" max="15" value="3" step="0.5">
+                </div>
+
+                <div class="setup-section">
+                    <h3>Hasar Sistemi</h3>
+                    <label>Hasar Tipi</label>
+                    <select id="damage-type">
+                        <option value="fixed">Sabit</option>
+                        <option value="random">Rastgele (50-100)</option>
+                        <option value="add">Artan (+)</option>
+                        <option value="subtract">Azalan (-)</option>
+                        <option value="multiply">Katlanan (x)</option>
+                        <option value="fibonacci">Fibonacci</option>
+                        <option value="golden">Altın Oran (~1.618)</option>
+                    </select>
+
+                    <div id="damage-inputs" class="row-group">
+                        <div class="input-col">
+                            <label>Başlangıç</label>
+                            <input type="text" id="base-damage" value="10" placeholder="10">
+                        </div>
+                        <div class="input-col">
+                            <label>Artış/Çarpan</label>
+                            <input type="text" id="damage-factor" value="1" placeholder="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <h3>Genel</h3>
+                    <label>Süre: <input type="number" id="game-duration" value="60"
+                            style="width: 60px; display:inline-block; margin-left:10px;"> sn</label>
+                    <input type="text" id="custom-title-text" placeholder="Başlık: Can {name} beat {target}?">
+
+                    <div class="sound-group">
+                        <label>Vuruş Sesi (%<span id="hit-vol-val">50</span>)</label>
+                        <input type="file" id="hit-sound-file" accept="audio/*">
+                        <input type="range" id="hit-sound-vol" min="0" max="100" value="50">
+                    </div>
+                    <div class="sound-group">
+                        <label>Duvar Sesi (%<span id="wall-vol-val">50</span>)</label>
+                        <input type="file" id="wall-sound-file" accept="audio/*">
+                        <input type="range" id="wall-sound-vol" min="0" max="100" value="50">
+                    </div>
+                </div>
+            </div>
+            <div class="button-group">
+                <button id="save-settings" class="secondary-btn">KAYDET</button>
+                <button id="start-game" class="primary-btn">BAŞLAT</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        <div class="game-header">
+            <h2 id="battle-header"><span id="header-small-name">A</span> vs <span id="header-large-name">B</span></h2>
+            <div class="timer">
+                <span id="timer-display">60.0</span>s
+            </div>
+        </div>
+
+        <div class="game-container">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <div class="game-footer">
+            <div class="damage-counter">
+                HASAR: <span id="total-damage">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
